@@ -1,5 +1,9 @@
 <RCC>
     <qresource prefix="/">
         <file>main.qml</file>
+        <file>Src/qml/rightPage/RightPage.qml</file>
+        <file>Src/qml/leftPage/LeftPage.qml</file>
+        <file>Src/qml/commonUI/MusicPlayWindow.qml</file>
+        <file>Src/qml/playMusic/PlayMusic.qml</file>
     </qresource>
 </RCC>
