@@ -519,13 +519,15 @@ Popup{
             anchors.horizontalCenter: loginBtn.horizontalCenter
         }
         //其他方式登录
-        Row{
-            id:otherMothodRow
+        // 其他方式登录
+        Row {
+            id: otherMothodRow
             anchors.top: registBtn.bottom
             anchors.topMargin: 40
             spacing: 30
             anchors.horizontalCenter: parent.horizontalCenter
-            Repeater{
+
+            Repeater {
                 model: 4
                 Rectangle {
                     width: 40
@@ -534,40 +536,48 @@ Popup{
                     color: "transparent"
                     border.width: 1
                     border.color: BasicConfig.fieldBgBordColor
-                    Image{
-                        id:loginMethodIcon
-                        scale: index===3?0.6:1
+
+                    // 1. 预先定义好每个图标悬浮时的颜色，避免作用域混乱
+                    property color hoverColor: {
+                        if(index === 0) return "#629b4a";
+                        if(index === 1) return "#4e8ac0";
+                        if(index === 2) return "#9f2c31";
+                        if(index === 3) return "#9f2c31";
+                        return "transparent";
+                    }
+
+                    // 原图
+                    Image {
+                        id: loginMethodIcon
+                        scale: index === 3 ? 0.6 : 1
                         anchors.centerIn: parent
-                        source: if(index === 0){
-                                "/Resources/mianPopups/wx_normal.png"
-                                }else if(index === 1){
-                                "/Resources/mianPopups/QQ_normal.png"
-                                }else if(index === 2){
-                                "/Resources/mianPopups/sina_normal.png"
-                                }else if(index === 3){
-                                "/Resources/mianPopups/wy_normal.png"
-                                }
-                        layer.enabled: false
-                        layer.effect: Component {
-                            ColorOverlay {
-                                color: if(index === 0){
-                                           "#629b4a"
-                                       } else if(index === 1){
-                                           "#4e8ac0"
-                                       } else if(index === 2){
-                                           "#9f2c31"
-                                       } else if(index === 3){
-                                           "#9f2c31"
-                                       }
-                            }
+                        source: {
+                            if(index === 0) return "/Resources/mianPopups/wx_normal.png";
+                            if(index === 1) return "/Resources/mianPopups/QQ_normal.png";
+                            if(index === 2) return "/Resources/mianPopups/sina_normal.png";
+                            if(index === 3) return "/Resources/mianPopups/wy_normal.png";
                         }
                     }
-                    MouseArea{
+
+                    // 2. 核心修复：直接使用 ColorOverlay 盖在原图上方
+                    ColorOverlay {
+                        anchors.fill: loginMethodIcon
+                        source: loginMethodIcon
+                        scale: loginMethodIcon.scale // 必须继承原图的缩放
+                        color: parent.hoverColor
+                        // 3. 通过鼠标状态控制透明度，不再触碰 layer
+                        opacity: mouseArea.containsMouse ? 1 : 0
+                        // 附赠：加上这行代码，变色会有一个极其平滑的淡入淡出动画！
+                        Behavior on opacity { NumberAnimation { duration: 150 } }
+                    }
+
+                    MouseArea {
+                        id: mouseArea
                         anchors.fill: parent
                         hoverEnabled: true
                         onEntered: {
                             cursorShape = Qt.PointingHandCursor
-                            loginMethodIcon.layer.enabled = true
+                            // 【注意】这里删除了 loginMethodIcon.layer.enabled = true
                             if(index === 0){
                                 parent.color = "#252d28"
                                 parent.border.color = "#2d3a2b"
@@ -584,7 +594,7 @@ Popup{
                         }
                         onExited: {
                             cursorShape = Qt.ArrowCursor
-                            loginMethodIcon.layer.enabled = false
+                            // 【注意】这里删除了 loginMethodIcon.layer.enabled = false
                             parent.color = "transparent"
                             parent.border.color = BasicConfig.fieldBgBordColor
                         }
