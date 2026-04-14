@@ -11,5 +11,17 @@
         <file>Src/qml/title/UserCommonSetting.qml</file>
         <file>Src/qml/basic/BasicConfig.qml</file>
         <file>Src/qml/commonUI/MusicPlaySearchBox.qml</file>
+        <file>Src/qml/commonUI/MusicPlayCheckBox.qml</file>
+        <file>Src/qml/commonUI/MusicPlayColorSelector.qml</file>
+        <file>Src/qml/commonUI/MusicPlayColorAdjustWindow.qml</file>
+        <file>Src/qml/commonUI/MusicPlayComboBox.qml</file>
+        <file>Src/qml/commonUI/MusicPlayLeftButton.qml</file>
+        <file>Src/qml/commonUI/MusicPlayFloderSet.qml</file>
+        <file>Src/qml/commonUI/RadioButton.qml</file>
+        <file>Src/qml/commonUI/MusicPlayShotCutTextField.qml</file>
+        <file>Src/qml/commonUI/MusicPlaySingRectangle.qml</file>
+        <file>Src/qml/commonUI/MusicPlaySpliteLine.qml</file>
+        <file>Src/qml/commonUI/MusicPlayTextRenderPreview.qml</file>
+        <file>Src/qml/commonUI/MusicPlayUnderLineIndicator.qml</file>
     </qresource>
 </RCC>
