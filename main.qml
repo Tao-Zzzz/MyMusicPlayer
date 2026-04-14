@@ -58,6 +58,11 @@ MusicPlayWindow {
         anchors.centerIn: parent
     }
 
+    LoginByOtherMeansPopup{
+        id: loginByOtherMeansPopup
+        anchors.centerIn: parent
+    }
+
 
     //左边页面
     LeftPage {

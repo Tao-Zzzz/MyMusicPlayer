@@ -26,5 +26,6 @@
         <file>Src/qml/commonUI/MusicPlayVipIconItem.qml</file>
         <file>Src/qml/basic/qmldir</file>
         <file>Src/qml/mainPopups/LoginPopup.qml</file>
+        <file>Src/qml/mainPopups/LoginByOtherMeansPopup.qml</file>
     </qresource>
 </RCC>
