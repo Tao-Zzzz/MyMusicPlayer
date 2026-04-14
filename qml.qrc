@@ -5,5 +5,8 @@
         <file>Src/qml/leftPage/LeftPage.qml</file>
         <file>Src/qml/commonUI/MusicPlayWindow.qml</file>
         <file>Src/qml/playMusic/PlayMusic.qml</file>
+        <file>Src/qml/rightPage/TopTitle.qml</file>
+        <file>Src/qml/title/Search.qml</file>
+        <file>Src/qml/title/MinAndMax.qml</file>
     </qresource>
 </RCC>
