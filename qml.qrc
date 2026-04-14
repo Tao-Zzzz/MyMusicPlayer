@@ -17,7 +17,6 @@
         <file>Src/qml/commonUI/MusicPlayComboBox.qml</file>
         <file>Src/qml/commonUI/MusicPlayLeftButton.qml</file>
         <file>Src/qml/commonUI/MusicPlayFloderSet.qml</file>
-        <file>Src/qml/commonUI/RadioButton.qml</file>
         <file>Src/qml/commonUI/MusicPlayShotCutTextField.qml</file>
         <file>Src/qml/commonUI/MusicPlaySingRectangle.qml</file>
         <file>Src/qml/commonUI/MusicPlaySpliteLine.qml</file>
@@ -27,5 +26,7 @@
         <file>Src/qml/basic/qmldir</file>
         <file>Src/qml/mainPopups/LoginPopup.qml</file>
         <file>Src/qml/mainPopups/LoginByOtherMeansPopup.qml</file>
+        <file>Src/qml/rightPage/stackPages/CloudMusicCherryPick.qml</file>
+        <file>Src/qml/rightPage/stackPages/Settings.qml</file>
     </qresource>
 </RCC>

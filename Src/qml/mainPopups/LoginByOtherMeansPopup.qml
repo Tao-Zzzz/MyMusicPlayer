@@ -134,182 +134,187 @@ Popup{
                     color: BasicConfig.fieldBgColor
                     border.width: 1
                     border.color: telNumberTextField.focus?BasicConfig.fieldBgColor:BasicConfig.fieldBgBordColor
+                }
+
+                MouseArea{
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onPressed: mouse.accepted =false
+                    onEntered:{
+                        parent.border.color = BasicConfig.fieldBgColor
+                        if(mouseX > telNumberTextField.leftPadding && telNumberTextField.text !== ""){
+                            clearTelImg.visible = true
+                        }
+                    }
+                    onExited:{
+                        parent.border.color = telNumberTextField.focus?BasicConfig.fieldBgColor:BasicConfig.fieldBgBordColor
+                    }
+                }
+                //国家手机号表示
+                Item{
+                    id:countryTelTextItem
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.left: parent.left
+                    z:10
+                    width: telNumberTextField.leftPadding
+                    Row{
+                        anchors.centerIn: parent
+                        spacing: 10
+                        Text {
+                            id: countryTelNumText
+                            text: "+86"
+                            color: "white"
+                            font.bold: true
+                            font.pixelSize: 20
+                            font.family: BasicConfig.commFont
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                        Label{
+                            id:arrowLabel
+                            text: ">"
+                            color: "white"
+                            rotation: 90
+                            font.bold: true
+                            font.pixelSize: 20
+                            font.family: BasicConfig.commFont
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+                    MouseArea{
+                        anchors.fill:parent
+                        hoverEnabled: true
+                        onEntered: {
+                            cursorShape = Qt.PointingHandCursor
+                             console.log("enter number head choice label")
+                        }
+                        onExited: {
+                            cursorShape = Qt.ArrowCursor
+                        }
+                        onClicked: {
+                            console.log("open number head choice")
+                            telDatasPop.open()
+
+                        }
+                    }
+                }
+                //国家手机号开头
+                Popup{
+                    id:telDatasPop
+                    parent: countryTelTextItem
+                    y:countryTelTextItem.height+5
+                    width: telNumberTextField.width
+                    height: 370
+                    background: Rectangle{
+                        anchors.fill: parent
+                        radius: 10
+                        color:"#2d2d37"
+                        clip: true
+                        ListView{
+                            id:listview
+                            anchors.fill: parent
+                            anchors.topMargin: 15
+                            model: nationFlagsModel
+                            ScrollBar.vertical: ScrollBar {
+                                anchors.right: parent.right
+                                anchors.rightMargin: 3
+                                // height: listview.contentHeight
+                                width: 10
+                                policy:ScrollBar.AsNeeded
+                                contentItem: Rectangle {
+                                    // visible: parent.active
+                                    implicitWidth: 10
+                                    implicitHeight: 10
+                                    radius: 4
+                                    color: "#42424b"
+                                }
+                            }
+                            delegate: Rectangle{
+                                height: 50
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.rightMargin: 12
+                                color:"transparent"
+                                Image {
+                                    id: nationFlagImg
+                                    source: src
+                                    anchors.leftMargin: 20
+                                    anchors.left: parent.left
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: nationFlagRange.implicitWidth
+                                    height: nationFlagRange.implicitHeight
+                                }
+                                Text {
+                                    text: country
+                                    color:"#b7b7ba"
+                                    font.bold: true
+                                    font.pixelSize: 20
+                                    font.family: BasicConfig.commFont
+                                    anchors.left: nationFlagImg.right
+                                    anchors.leftMargin: 8
+                                    anchors.verticalCenter: parent.verticalCenter
+                                }
+                                Text {
+                                    text: tel
+                                    color:"#b7b7ba"
+                                    font.bold: true
+                                    font.pixelSize: 20
+                                    font.family: BasicConfig.commFont
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: 50
+                                    anchors.verticalCenter: parent.verticalCenter
+                                }
+                                MouseArea{
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    onEntered: {
+                                        parent.color = "#393943"
+                                        cursorShape = Qt.PointingHandCursor
+                                    }
+                                    onExited: {
+                                        parent.color = "transparent"
+                                        cursorShape = Qt.ArrowCursor
+                                    }
+                                    onClicked: {
+                                        countryTelNumText.text = tel
+                                        telDatasPop.close()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                //清空输入框按钮
+                Image{
+                    id:clearTelImg
+                    visible: telNumberTextField.text !== ""
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    anchors.rightMargin: 10
+                    source: "/Resources/mianPopups/clear.png"
+                    z:10
+                    layer.enabled: false
+                    layer.effect: Component {
+                        ColorOverlay {
+                            color: "#bebec0"
+                        }
+                    }
                     MouseArea{
                         anchors.fill: parent
                         hoverEnabled: true
-                        onPressed: mouse.accepted =false
-                        onEntered:{
-                            parent.border.color = BasicConfig.fieldBgColor
-                            if(mouseX > telNumberTextField.leftPadding && telNumberTextField.text !== ""){
-                                clearTelImg.visible = true
-                            }
+                        onEntered: {
+                            clearTelImg.layer.enabled = true
+                            cursorShape = Qt.PointingHandCursor
                         }
-                        onExited:{
-                            parent.border.color = telNumberTextField.focus?BasicConfig.fieldBgColor:BasicConfig.fieldBgBordColor
+                        onExited: {
+                            clearTelImg.layer.enabled = false
+                            cursorShape = Qt.ArrowCursor
                         }
-                    }
-                    //国家手机号表示
-                    Item{
-                        id:countryTelTextItem
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        anchors.left: parent.left
-                        width: telNumberTextField.leftPadding
-                        Row{
-                            anchors.centerIn: parent
-                            spacing: 10
-                            Text {
-                                id: countryTelNumText
-                                text: "+86"
-                                color: "white"
-                                font.bold: true
-                                font.pixelSize: 20
-                                font.family: BasicConfig.commFont
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-                            Label{
-                                id:arrowLabel
-                                text: ">"
-                                color: "white"
-                                rotation: 90
-                                font.bold: true
-                                font.pixelSize: 20
-                                font.family: BasicConfig.commFont
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-                        }
-                        MouseArea{
-                            anchors.fill:parent
-                            hoverEnabled: true
-                            onEntered: {
-                                cursorShape = Qt.PointingHandCursor
-                            }
-                            onExited: {
-                                cursorShape = Qt.ArrowCursor
-                            }
-                            onClicked: {
-                                telDatasPop.open()
-                            }
+                        onClicked: {
+                            telNumberTextField.text = ""
                         }
                     }
-                    //国家手机号开头
-                    Popup{
-                        id:telDatasPop
-                        parent: countryTelTextItem
-                        y:countryTelTextItem.height+5
-                        width: telNumberTextField.width
-                        height: 370
-                        background: Rectangle{
-                            anchors.fill: parent
-                            radius: 10
-                            color:"#2d2d37"
-                            clip: true
-                            ListView{
-                                id:listview
-                                anchors.fill: parent
-                                anchors.topMargin: 15
-                                model: nationFlagsModel
-                                ScrollBar.vertical: ScrollBar {
-                                    anchors.right: parent.right
-                                    anchors.rightMargin: 3
-                                    // height: listview.contentHeight
-                                    width: 10
-                                    policy:ScrollBar.AsNeeded
-                                    contentItem: Rectangle {
-                                        // visible: parent.active
-                                        implicitWidth: 10
-                                        implicitHeight: 10
-                                        radius: 4
-                                        color: "#42424b"
-                                    }
-                                }
-                                delegate: Rectangle{
-                                    height: 50
-                                    anchors.left: parent.left
-                                    anchors.right: parent.right
-                                    anchors.rightMargin: 12
-                                    color:"transparent"
-                                    Image {
-                                        id: nationFlagImg
-                                        source: src
-                                        anchors.leftMargin: 20
-                                        anchors.left: parent.left
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: nationFlagRange.implicitWidth
-                                        height: nationFlagRange.implicitHeight
-                                    }
-                                    Text {
-                                        text: country
-                                        color:"#b7b7ba"
-                                        font.bold: true
-                                        font.pixelSize: 20
-                                        font.family: BasicConfig.commFont
-                                        anchors.left: nationFlagImg.right
-                                        anchors.leftMargin: 8
-                                        anchors.verticalCenter: parent.verticalCenter
-                                    }
-                                    Text {
-                                        text: tel
-                                        color:"#b7b7ba"
-                                        font.bold: true
-                                        font.pixelSize: 20
-                                        font.family: BasicConfig.commFont
-                                        anchors.right: parent.right
-                                        anchors.rightMargin: 50
-                                        anchors.verticalCenter: parent.verticalCenter
-                                    }
-                                    MouseArea{
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        onEntered: {
-                                            parent.color = "#393943"
-                                            cursorShape = Qt.PointingHandCursor
-                                        }
-                                        onExited: {
-                                            parent.color = "transparent"
-                                            cursorShape = Qt.ArrowCursor
-                                        }
-                                        onClicked: {
-                                            countryTelNumText.text = tel
-                                            telDatasPop.close()
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    //清空输入框按钮
-                    Image{
-                        id:clearTelImg
-                        visible: telNumberTextField.text !== ""
-                        anchors.verticalCenter: parent.verticalCenter
-                        anchors.right: parent.right
-                        anchors.rightMargin: 10
-                        source: "/Resources/mianPopups/clear.png"
-                        layer.enabled: false
-                        layer.effect: Component {
-                            ColorOverlay {
-                                color: "#bebec0"
-                            }
-                        }
-                        MouseArea{
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onEntered: {
-                                clearTelImg.layer.enabled = true
-                                cursorShape = Qt.PointingHandCursor
-                            }
-                            onExited: {
-                                clearTelImg.layer.enabled = false
-                                cursorShape = Qt.ArrowCursor
-                            }
-                            onClicked: {
-                                telNumberTextField.text = ""
-                            }
-                        }
-                    }
-
                 }
             }
             //密码输入框
@@ -330,73 +335,74 @@ Popup{
                     color: BasicConfig.fieldBgColor
                     border.width: 1
                     border.color: pwdTextField.focus?BasicConfig.fieldBgColor:BasicConfig.fieldBgBordColor
-                    MouseArea{
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onPressed: mouse.accepted = false
-                        onEntered: parent.border.color = BasicConfig.fieldBgColor
-                        onExited: parent.border.color = pwdTextField.focus?BasicConfig.fieldBgColor:BasicConfig.fieldBgBordColor
-                    }
-                    //可见与不可见
-                    Item{
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        anchors.right: parent.right
-                        anchors.rightMargin: 20
-                        width: clearPwdImg.visible?70:40
-                        Row{
-                            anchors.centerIn: parent
-                            spacing: 0
-                            //清空输入框按钮
-                            Image{
-                                id:clearPwdImg
-                                visible: pwdTextField.text !== ""
-                                anchors.verticalCenter: parent.verticalCenter
-                                source: "/Resources/mianPopups/clear.png"
-                                layer.enabled: false
-                                layer.effect: Component {
-                                    ColorOverlay {
-                                        color: "#bebec0"
-                                    }
-                                }
-                                MouseArea{
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    onEntered: {
-                                        clearPwdImg.layer.enabled = true
-                                        cursorShape = Qt.PointingHandCursor
-                                    }
-                                    onExited: {
-                                        clearPwdImg.layer.enabled = false
-                                        cursorShape = Qt.ArrowCursor
-                                    }
-                                    onClicked: {
-                                        pwdTextField.text = ""
-                                    }
+                }
+
+                MouseArea{
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onPressed: mouse.accepted = false
+                    onEntered: parent.border.color = BasicConfig.fieldBgColor
+                    onExited: parent.border.color = pwdTextField.focus?BasicConfig.fieldBgColor:BasicConfig.fieldBgBordColor
+                }
+                //可见与不可见
+                Item{
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.right: parent.right
+                    anchors.rightMargin: 20
+                    width: clearPwdImg.visible?70:40
+                    z:10
+                    Row{
+                        anchors.centerIn: parent
+                        spacing: 0
+                        //清空输入框按钮
+                        Image{
+                            id:clearPwdImg
+                            visible: pwdTextField.text !== ""
+                            anchors.verticalCenter: parent.verticalCenter
+                            source: "/Resources/mianPopups/clear.png"
+                            layer.enabled: false
+                            layer.effect: Component {
+                                ColorOverlay {
+                                    color: "#bebec0"
                                 }
                             }
-                            Image{
-                                id:seeEnabledImg
-                                source: seeEnabled?"/Resources/mianPopups/see.png":"/Resources/mianPopups/nosee.png"
-                                anchors.verticalCenter: parent.verticalCenter
-                                property bool seeEnabled: false
-                                MouseArea{
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    onEntered: {
-                                        cursorShape = Qt.PointingHandCursor
-                                    }
-                                    onExited: {
-                                        cursorShape = Qt.ArrowCursor
-                                    }
-                                    onClicked: {
-                                        seeEnabledImg.seeEnabled = !seeEnabledImg.seeEnabled
-                                        pwdTextField.echoMode = seeEnabledImg.seeEnabled?TextInput.Normal:TextInput.Password
-                                    }
+                            MouseArea{
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onEntered: {
+                                    clearPwdImg.layer.enabled = true
+                                    cursorShape = Qt.PointingHandCursor
+                                }
+                                onExited: {
+                                    clearPwdImg.layer.enabled = false
+                                    cursorShape = Qt.ArrowCursor
+                                }
+                                onClicked: {
+                                    pwdTextField.text = ""
                                 }
                             }
                         }
-
+                        Image{
+                            id:seeEnabledImg
+                            source: seeEnabled?"/Resources/mianPopups/see.png":"/Resources/mianPopups/nosee.png"
+                            anchors.verticalCenter: parent.verticalCenter
+                            property bool seeEnabled: false
+                            MouseArea{
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onEntered: {
+                                    cursorShape = Qt.PointingHandCursor
+                                }
+                                onExited: {
+                                    cursorShape = Qt.ArrowCursor
+                                }
+                                onClicked: {
+                                    seeEnabledImg.seeEnabled = !seeEnabledImg.seeEnabled
+                                    pwdTextField.echoMode = seeEnabledImg.seeEnabled?TextInput.Normal:TextInput.Password
+                                }
+                            }
+                        }
                     }
 
                 }
