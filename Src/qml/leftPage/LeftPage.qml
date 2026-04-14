@@ -1,6 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtGraphicalEffects 1.15
+
 // import  QtGraphicalEffects 1.15
 import "../basic"
 import "../commonUI"
@@ -58,49 +58,7 @@ Rectangle {
             Repeater {
                 id: cherryPickRep
                 model: cherryPickModel
-                ZYYLeftButton {
-                    width: 210
-                    height: 50
-                    radius: 10
-                    leftIcon: iconLeft
-                    text: txt
-                    rightIcon: iconRight
-                    isSelected: model.index === 0
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onEntered: {
-                            parent.hovered = true
-                            parent.color = parent.isSelected ? "#e84f50" : "#27272d"
-                            cursorShape = Qt.PointingHandCursor
-                        }
-                        onExited: {
-                            parent.hovered = parent.isSelected
-                            parent.color = parent.isSelected ? "#e84f50" : "transparent"
-                            cursorShape = Qt.ArrowCursor
-                        }
-                        onClicked: {
-                            if (parent.isSelected) {
-                                return
-                            }
 
-                            for (var i = 0; i < cherryPickModel.count; i++) {
-                                cherryPickRep.itemAt(i).isSelected = false
-                            }
-                            for (var i = 0; i < likeModel.count; i++) {
-                                likeRep.itemAt(i).isSelected = false
-                            }
-                            parent.isSelected = true
-                            if (index === 0) {
-                                BasicConfig.jumpToMainPage()
-                            } else if (index === 1) {
-                                BasicConfig.jumpToPodcastPage()
-                            } else if (index === 2) {
-                                BasicConfig.jumpToCommunityPage()
-                            }
-                        }
-                    }
-                }
             }
         }
         //分割线
@@ -146,46 +104,7 @@ Rectangle {
             Repeater {
                 id: likeRep
                 model: likeModel
-                ZYYLeftButton {
-                    width: 210
-                    height: 50
-                    radius: 10
-                    leftIcon: iconLeft
-                    text: txt
-                    rightIcon: iconRight
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onEntered: {
-                            parent.hovered = true
-                            parent.color = parent.isSelected ? "#e84f50" : "#27272d"
-                            cursorShape = Qt.PointingHandCursor
-                        }
-                        onExited: {
-                            parent.hovered = false
-                            parent.color = parent.isSelected ? "#e84f50" : "transparent"
-                            cursorShape = Qt.ArrowCursor
-                        }
-                        onClicked: {
-                            for (var i = 0; i < cherryPickModel.count; i++) {
-                                cherryPickRep.itemAt(i).isSelected = false
-                            }
-                            for (var i = 0; i < likeModel.count; i++) {
-                                likeRep.itemAt(i).isSelected = false
-                            }
-                            parent.isSelected = true
-                            if (index === 0) {
-                                BasicConfig.jumpToLikePage()
-                            } else if (index === 1) {
-                                BasicConfig.jumpToRecentPage()
-                            } else if (index === 2) {
-                                BasicConfig.jumpToDownLoadPage()
-                            } else if (index === 3) {
-                                BasicConfig.jumpToLocalMusicPage()
-                            }
-                        }
-                    }
-                }
+
             }
         }
         //分割线
