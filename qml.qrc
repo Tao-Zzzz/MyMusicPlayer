@@ -23,5 +23,8 @@
         <file>Src/qml/commonUI/MusicPlaySpliteLine.qml</file>
         <file>Src/qml/commonUI/MusicPlayTextRenderPreview.qml</file>
         <file>Src/qml/commonUI/MusicPlayUnderLineIndicator.qml</file>
+        <file>Src/qml/commonUI/MusicPlayVipIconItem.qml</file>
+        <file>Src/qml/basic/qmldir</file>
+        <file>Src/qml/mainPopups/LoginPopup.qml</file>
     </qresource>
 </RCC>

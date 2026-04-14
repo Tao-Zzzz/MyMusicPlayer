@@ -5,6 +5,7 @@ import "./Src/qml/leftPage"
 import "./Src/qml/commonUI"
 import "./Src/qml/rightPage"
 import "./Src/qml/playMusic"
+import "./Src/qml/mainPopups"
 
 MusicPlayWindow {
     id: window
@@ -14,7 +15,29 @@ MusicPlayWindow {
     title: "CloudMusic"
     bgColor: BasicConfig.mainBgColor
     //处理全局信号事件
+    Connections {
+        id: globalEventDeal
+        target: BasicConfig
+        function onOpenLoginPopup() {
+            loginPopup.open()
+        }
+        function onCloseLoginPopup() {
+            loginPopup.close()
+        }
+        function onOpenLoginByOtherMeansPopup() {
+            loginByOtherMeansPopup.open()
+        }
 
+        function onCloseLoginByOtherMeansPopup() {
+            loginByOtherMeansPopup.close()
+        }
+        function onOpenColorSelectPopup() {
+            colorAdjustWindow.open()
+        }
+        function onCloseColorSelectPopup() {
+            colorAdjustWindow.close()
+        }
+    }
     Component.onCompleted: {
         Qt.application.aboutToQuit.connect(function () {
             console.log("应用程序即将退出")
@@ -26,6 +49,14 @@ MusicPlayWindow {
     //     id: positionMapItem
     //     anchors.fill: parent
     // }
+
+
+
+    //扫码登录弹窗
+    LoginPopup {
+        id: loginPopup
+        anchors.centerIn: parent
+    }
 
 
     //左边页面

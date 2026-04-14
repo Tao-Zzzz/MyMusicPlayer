@@ -1,4 +1,4 @@
-QT += quick qml widgets quickcontrols2 multimedia
+QT += quick qml widgets quickcontrols2 multimedia  core5compat
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.

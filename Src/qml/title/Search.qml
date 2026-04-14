@@ -1,6 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtGraphicalEffects 1.15
+import Qt5Compat.GraphicalEffects
 
 // import  QtGraphicalEffects 1.15
 import "./../basic"
@@ -71,7 +71,7 @@ Row {
         }
     }
     //搜索框 searchTextField
-    ZYYSerchBox {
+    MusicPlaySearchBox {
         id: searchTextField
         z: window.z + 1
         height: backForwardItem.height
