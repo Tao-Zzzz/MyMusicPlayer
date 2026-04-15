@@ -169,8 +169,8 @@ Item{
                 MessageAndPrivacy{}
                 //自定义快捷键
                 CustomShotCut{}
-                // //音质与下载
-                // ToneQualityAndDownload{}
+                //音质与下载
+                ToneQualityAndDownload{}
                 // //桌面歌词
                 // DesktopLyrics{}
                 // //工具

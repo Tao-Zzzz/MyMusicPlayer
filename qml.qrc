@@ -40,5 +40,6 @@
         <file>Src/qml/rightPage/stackPages/settingItems/ToneQualityAndDownload.qml</file>
         <file>Src/qml/rightPage/stackPages/settingItems/Tools.qml</file>
         <file>Src/qml/commonUI/MusicPlayRadioButton.qml</file>
+        <file>Src/qml/commonUI/MusicPlaySlider.qml</file>
     </qresource>
 </RCC>

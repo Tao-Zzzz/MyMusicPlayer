@@ -1,10 +1,7 @@
 ﻿import QtQuick 2.15
-import QtQuick.Controls 1.4
-import QtQuick.Controls.Styles 1.4
-import QtQuick.Dialogs 1.3
-import Qt.labs.platform 1.1
-
-import QtQuick.Controls 2.15 as N
+import QtQuick.Controls
+import QtQuick.Dialogs
+import Qt.labs.platform
 import "../../../basic"
 import "../../../commonUI"
 
@@ -36,7 +33,7 @@ Item {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 height: 150
-                ExclusiveGroup{id:group}
+                ButtonGroup{id:group}
                 Label{
                     id: tonePlayLabel
                     text: modelData
@@ -57,11 +54,11 @@ Item {
                     anchors.leftMargin: 30
                     Repeater{
                         model: ["沉静环绕声","超声母带","高清臻音","高解析度无损","无损","极高","标准"]
-                        ZYYRadioButton{
+                        MusicPlayRadioButton{
                             showIcon: index < 5
                             checked: index === 5
                             contentText: modelData
-                            exclusiveGroup: group
+                            autoExclusive: group
                             vipText: if(index<2)"SVIP"
                                      else if(index < 5)"VIP"
                                      else ""
@@ -103,7 +100,7 @@ Item {
             }
         }
         //下载目录
-        ZYYFloderSet{
+        MusicPlayFloderSet{
             id:downCataItem
             anchors.left: parent.left
             anchors.right: parent.right
@@ -113,7 +110,7 @@ Item {
                 <span style=\"font-size: 20px;color: #89898c;font-family:'黑体';\">(默认将音乐文件下载在该文件夹中)</span>"
         }
         //缓存目录
-        ZYYFloderSet{
+        MusicPlayFloderSet{
             id:catchCateItem
             anchors.left: parent.left
             anchors.right: parent.right
@@ -133,7 +130,7 @@ Item {
                 color:"#ddd"
                 font.family: BasicConfig.commFont
             }
-            ZZYSlider{
+            MusicPlaySlider{
                 id:memorySlider
                 value: 1
                 width: 300
@@ -186,7 +183,7 @@ Item {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     height: 25
-                    ExclusiveGroup{id:singGroup}
+                    ButtonGroup{id:singGroup}
                     Label{
                         id:subTitleLabel
                         text: modelData
@@ -204,10 +201,10 @@ Item {
                         Repeater{
                             model: index?["不分文件夹","按歌手分文件夹","按歌手/专辑分文件夹"]:
                                           ["歌曲名","歌曲-歌手名","歌曲名-歌手"]
-                            ZYYRadioButton{
+                            MusicPlayRadioButton{
                                 checked: index === 0
                                 contentText: modelData
-                                exclusiveGroup: singGroup
+                                autoExclusive: singGroup
                             }
                         }
                     }
@@ -217,5 +214,5 @@ Item {
     }
 
     //分割线
-    ZYYSpliteLine{}
+    MusicPlaySpliteLine{}
 }
