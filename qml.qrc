@@ -41,5 +41,6 @@
         <file>Src/qml/rightPage/stackPages/settingItems/Tools.qml</file>
         <file>Src/qml/commonUI/MusicPlayRadioButton.qml</file>
         <file>Src/qml/commonUI/MusicPlaySlider.qml</file>
+        <file>Src/shader/text_mask.frag</file>
     </qresource>
 </RCC>

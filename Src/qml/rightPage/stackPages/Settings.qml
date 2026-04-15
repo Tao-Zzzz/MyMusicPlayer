@@ -171,8 +171,8 @@ Item{
                 CustomShotCut{}
                 //音质与下载
                 ToneQualityAndDownload{}
-                // //桌面歌词
-                // DesktopLyrics{}
+                //桌面歌词
+                DesktopLyrics{}
                 // //工具
                 // Tools{}
                 // //关于周易云音乐

@@ -28,7 +28,7 @@ Item{
         spacing:50
         Repeater{
             model: ["启用桌面歌词","启用歌词总在最前","外文歌词显示翻译","外文歌词显示音译"]
-            ZYYCheckBox{
+            MusicPlayCheckBox{
                 text: modelData
                 checked: index === 1 || index === 2
             }
@@ -59,7 +59,7 @@ Item{
                     color:"#DDD"
                     height: 25
                 }
-                ZYYComboBox{
+                MusicPlayComboBox{
                     width: parent.width
                     height: 30
                     anchors.top: fontLabel.bottom
@@ -107,7 +107,7 @@ Item{
         spacing:50
         Repeater{
             model: [["单行显示","并排显示"],["横排显示","竖排显示"],["居中","左对齐","右对齐"]]
-            ZYYComboBox{
+            MusicPlayComboBox{
                 model:modelData
                 width: 150
                 height: 30
@@ -135,7 +135,7 @@ Item{
         anchors.right: changeColorLabel.right
         anchors.topMargin: 20
         spacing:70
-        ZYYComboBox{
+        MusicPlayComboBox{
             model:["自定义","周易红","落日晖","可爱粉","天际蓝","清新绿","活力紫","温柔黄","低调灰"]
             width: 150
             height: 30
@@ -143,11 +143,12 @@ Item{
         }
         Repeater{
             model: ["已播放","未播放"]
-            ZYYColorSelector{
+            MusicPlayColorSelector{
                 width: 150
                 height: 30
                 text:modelData
                 MouseArea{
+                    z:10
                     anchors.fill: parent
                     hoverEnabled: true
                     onEntered: {
@@ -178,7 +179,7 @@ Item{
         anchors.topMargin: 50
     }
     //文字渲染窗口大小
-    ZYYTextRenderPreview{
+    MusicPlayTextRenderPreview{
         anchors.left:row2.left
         anchors.right: row2.right
         height: 300
@@ -190,5 +191,5 @@ Item{
         color: "#1a1a20"
     }
     //分割线
-    ZYYSpliteLine{}
+    MusicPlaySpliteLine{}
 }
