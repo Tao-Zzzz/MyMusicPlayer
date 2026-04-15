@@ -52,6 +52,21 @@ Item {
                                             })
         }
     }
+
+    Connections {
+        target: mainStackView
+        function onCurrentItemChanged() {
+            console.log("currentItem changed:", mainStackView.currentItem)
+            if (mainStackView.currentItem) {
+                console.log("objectName:", mainStackView.currentItem.objectName)
+            }
+        }
+    }
+
+    Component.onCompleted: {
+        console.log("mainStackView.currentItem =", mainStackView.currentItem)
+    }
+
     //顶部标题区域
     TopTitle {
         id: titleArea
@@ -60,6 +75,8 @@ Item {
         anchors.top: parent.top
         height: 60 * BasicConfig.hScale
         onTypeClicked: {
+
+            console.log("type cliked, switch page, type is", type)
             if (type === 0) {
                 //换肤页面
                 if (mainStackView.currentItem.objectName !== "SkinPage") {
@@ -69,6 +86,7 @@ Item {
             } else if (type == 1) {
                 //设置页面
                 if (mainStackView.currentItem.objectName !== "Settings") {
+                    console.log("push Settings to stack")
                     mainStackView.push(
                                 "/Src/qml/rightPage/stackPages/Settings.qml")
                 }

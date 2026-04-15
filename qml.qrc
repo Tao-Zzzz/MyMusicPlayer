@@ -28,5 +28,17 @@
         <file>Src/qml/mainPopups/LoginByOtherMeansPopup.qml</file>
         <file>Src/qml/rightPage/stackPages/CloudMusicCherryPick.qml</file>
         <file>Src/qml/rightPage/stackPages/Settings.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/CherryPick.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/AboutMusicPlay.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/Common.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/Counter.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/CustomShotCut.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/DesktopLyrics.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/MessageAndPrivacy.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/Play.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/SystemCfg.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/ToneQualityAndDownload.qml</file>
+        <file>Src/qml/rightPage/stackPages/settingItems/Tools.qml</file>
+        <file>Src/qml/commonUI/MusicPlayRadioButton.qml</file>
     </qresource>
 </RCC>

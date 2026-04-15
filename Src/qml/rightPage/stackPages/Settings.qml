@@ -114,16 +114,31 @@ Item{
             anchors.topMargin: 10
             contentHeight: 4800
             clip: true
-            ScrollBar.vertical: ScrollBar{//自定义ScrollView滚动条，不然访问不到
-                id:cusScrollBar
+
+            ScrollBar.vertical: ScrollBar {
+                id: cusScrollBar
+
+                policy: ScrollBar.AsNeeded
+                hoverEnabled: false
+                padding: 0
+                width: 8
+
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
                 anchors.right: parent.right
-                anchors.rightMargin: 5
-                width: 10
-                policy:ScrollBar.AsNeeded
+
+                background: Rectangle {
+                    x: 0
+                    y: 0
+                    width: 8
+                    height: parent.height
+                    radius: 4
+                    color: "transparent"
+                }
+
                 contentItem: Rectangle {
-                    visible: parent.active
-                    implicitWidth: 10
-                    implicitHeight: 10
+                    x: 0
+                    width: 8
                     radius: 4
                     color: "#42424b"
                 }
@@ -142,18 +157,18 @@ Item{
                 anchors.fill: parent
                 anchors.topMargin: 30
                 spacing: 30
-                // //账户
-                // Counter{}
-                // //常规
-                // Common{}
-                // //系统
-                // SystemCfg{}
-                // //播放
-                // Play{}
-                // //消息与隐私
-                // MessageAndPrivacy{}
-                // //自定义快捷键
-                // CustomShotCut{}
+                //账户
+                Counter{}
+                //常规
+                Common{}
+                //系统
+                SystemCfg{}
+                //播放
+                Play{}
+                //消息与隐私
+                MessageAndPrivacy{}
+                //自定义快捷键
+                CustomShotCut{}
                 // //音质与下载
                 // ToneQualityAndDownload{}
                 // //桌面歌词
@@ -161,7 +176,7 @@ Item{
                 // //工具
                 // Tools{}
                 // //关于周易云音乐
-                // AboutZYY{}
+                // AboutMusicPlay{}
             }
         }
     }
