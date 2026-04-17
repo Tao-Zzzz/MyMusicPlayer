@@ -67,5 +67,9 @@
         <file>Src/qml/playMusic/MusicPageBottom.qml</file>
         <file>Src/qml/playMusic/MusicPage.qml</file>
         <file>Src/qml/commonUI/MusicPlayPlaySlider.qml</file>
+        <file>Src/qml/rightPage/stackPages/SkinPages.qml</file>
+        <file>Src/qml/rightPage/stackPages/skinPages/ColorSelectPopup.qml</file>
+        <file>Src/qml/rightPage/stackPages/skinPages/PendantPage.qml</file>
+        <file>Src/qml/rightPage/stackPages/skinPages/SkinPage.qml</file>
     </qresource>
 </RCC>
