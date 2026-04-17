@@ -53,5 +53,10 @@
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/Template.qml</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/SongListSquare.qml</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/songSquare/MainTitleIndicator.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/TheCharts.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/theCharts/ListRecommendation.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/theCharts/OfficalList.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/theCharts/OtherLists.qml</file>
+        <file>Src/js/TheChartsFunctions.js</file>
     </qresource>
 </RCC>
