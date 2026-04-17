@@ -45,5 +45,6 @@
         <file>Src/shader/text_mask.frag.qsb</file>
         <file>Src/js/MainEvents.js</file>
         <file>Src/js/SingListSquareEvents.js</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/CarouselImage.qml</file>
     </qresource>
 </RCC>

@@ -35,7 +35,7 @@ Flickable {
         clip: true
         spacing: 30
         //轮播图
-        // CarouselImage {}
+        CarouselImage {}
 
         // //官方歌单
         // OfficalSings {}
