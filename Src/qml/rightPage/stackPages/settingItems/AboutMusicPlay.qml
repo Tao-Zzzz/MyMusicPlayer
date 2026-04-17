@@ -10,7 +10,7 @@ Item {
     height: 400
     Label{
         id: aboutLabel
-        text: "关于周易云音乐"
+        text: "关于冈易云音乐"
         font.pixelSize: 22
         font.bold: true
         font.family: "黑体"
@@ -156,7 +156,7 @@ Item {
         Row{
             spacing: 30
             Repeater{
-                model: ["《周易云音乐官网》","《周易云音乐社区管理细则》","《服务条款》","《隐私政策》","《儿童隐私政策》"]
+                model: ["《冈易云音乐官网》","《冈易云音乐社区管理细则》","《服务条款》","《隐私政策》","《儿童隐私政策》"]
                 Label{
                     color:"white"
                     text: modelData

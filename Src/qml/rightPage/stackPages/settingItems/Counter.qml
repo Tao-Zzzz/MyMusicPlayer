@@ -17,7 +17,7 @@ Item{
     }
     Label{
         id: counterDiscriptionLabel
-        text: "登录周易云音乐，手机电脑多端同步，320k高音质无线下载"
+        text: "登录冈易云音乐，手机电脑多端同步，320k高音质无线下载"
         font.pixelSize: 18
         font.family: BasicConfig.commFont
         anchors.verticalCenter: counterTitleLabel.verticalCenter

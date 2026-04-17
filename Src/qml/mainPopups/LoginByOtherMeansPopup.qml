@@ -103,7 +103,7 @@ Popup{
             Label{
                 color:"white"
                 font.bold: true
-                text: "周易云音乐"
+                text: "冈易云音乐"
                 font.pixelSize: 32
                 font.family: BasicConfig.commFont
                 anchors.verticalCenter: parent.verticalCenter

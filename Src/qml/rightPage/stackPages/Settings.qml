@@ -5,7 +5,7 @@ import "./settingItems"
 Item{
     id:settingRoot
     objectName: "Settings"
-    readonly property var types: ["账号","常规","系统","播放","消息与隐私","快捷键","音质与下载","桌面歌词","工具","关于周易云音乐"]
+    readonly property var types: ["账号","常规","系统","播放","消息与隐私","快捷键","音质与下载","桌面歌词","工具","关于冈易云音乐"]
 
     Item{
         anchors.fill: parent

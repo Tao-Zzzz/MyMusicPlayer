@@ -77,7 +77,7 @@ Rectangle {
             // 模拟文字边框
             Label {
                 id: borderLabel
-                text: "周易云音乐"
+                text: "冈易云音乐"
                 color: "white"
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -96,7 +96,7 @@ Rectangle {
             // 模拟文字主体
             Label {
                 id: titleLabel
-                text: "周易云音乐"
+                text: "冈周易云音乐"
                 color: "white"
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -123,7 +123,7 @@ Rectangle {
 
             // 模拟文字边框
             Label {
-                text: "周易云音乐"
+                text: "冈易云音乐"
                 color: "white"
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
@@ -141,7 +141,7 @@ Rectangle {
 
             // 模拟文字主体
             Label {
-                text: "周易云音乐"
+                text: "冈易云音乐"
                 color: "white"
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
