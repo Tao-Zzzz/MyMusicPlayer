@@ -1,6 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls 1.4
-import QtQuick.Controls.Styles 1.4
+import QtQuick.Controls
 import "../../../basic"
 import "../../../commonUI"
 
@@ -18,7 +17,6 @@ Item {
         anchors.left: parent.left
         color:"white"
     }
-    ExclusiveGroup{id:group}
     Column{
         anchors.left: aboutLabel.left
         anchors.right: parent.right
@@ -73,7 +71,7 @@ Item {
             spacing: 40
             Repeater{
                 model: ["自动更新","有版本时提醒我"]
-                ZYYRadioButton{
+                MusicPlayRadioButton{
                     contentText: modelData
                     checked: !index
                 }

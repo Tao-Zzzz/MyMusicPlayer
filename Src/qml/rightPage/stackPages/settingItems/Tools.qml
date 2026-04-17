@@ -1,6 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls 1.4
-import QtQuick.Controls.Styles 1.4
+import QtQuick.Controls
 import "../../../basic"
 import "../../../commonUI"
 
@@ -19,7 +18,7 @@ Item {
         color:"white"
     }
     //http代理
-    ExclusiveGroup{id:group}
+    ButtonGroup{id:group}
     Row{
         id:row1
         anchors.left: toolLabel.left
@@ -39,7 +38,7 @@ Item {
         }
         Repeater{
             model: ["不适用代理","使用IE代理设置","自定义代理"]
-            ZYYRadioButton{
+            MusicPlayRadioButton{
                 contentText: modelData
                 checked: !index
             }
@@ -95,7 +94,7 @@ Item {
             color:"#DDD"
             height: 25
         }
-        ZYYCheckBox{
+        MusicPlayCheckBox{
             anchors.left: cloudDiskSetting.left
             anchors.right: parent.right
             anchors.top:cloudDiskSetting.bottom
@@ -105,5 +104,5 @@ Item {
         }
     }
     //分割线
-    ZYYSpliteLine{}
+    MusicPlaySpliteLine{}
 }
