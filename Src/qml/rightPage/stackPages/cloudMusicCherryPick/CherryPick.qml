@@ -37,8 +37,8 @@ Flickable {
         //轮播图
         CarouselImage {}
 
-        // //官方歌单
-        // OfficalSings {}
+        //官方歌单
+        OfficalSings {}
 
         // //最新音乐
         // RecentMusic {}
