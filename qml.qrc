@@ -64,5 +64,8 @@
         <file>Src/qml/commonUI/MusicPlayTitleIndicator.qml</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/Vip.qml</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/vip/TopImg.qml</file>
+        <file>Src/qml/playMusic/MusicPageBottom.qml</file>
+        <file>Src/qml/playMusic/MusicPage.qml</file>
+        <file>Src/qml/commonUI/MusicPlayPlaySlider.qml</file>
     </qresource>
 </RCC>

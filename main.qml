@@ -104,7 +104,12 @@ MusicPlayWindow {
     }
     //底部
     PlayMusic {
-
+        onOpenMusicPage: {
+            musicPage.y = 0
+        }
+    }
+    MusicPage {
+        id: musicPage
     }
 
 }
