@@ -76,5 +76,6 @@
         <file>Src/qml/rightPage/stackPages/podcast/GuessYouLike.qml</file>
         <file>Src/qml/rightPage/stackPages/podcast/TopArea.qml</file>
         <file>Src/qml/rightPage/stackPages/podcast/TopFilter.qml</file>
+        <file>Src/qml/rightPage/stackPages/Community.qml</file>
     </qresource>
 </RCC>
