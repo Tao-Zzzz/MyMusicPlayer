@@ -62,5 +62,7 @@
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/singer/TitletIndecator.qml</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/Singers.qml</file>
         <file>Src/qml/commonUI/MusicPlayTitleIndicator.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/Vip.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/vip/TopImg.qml</file>
     </qresource>
 </RCC>
