@@ -42,5 +42,8 @@
         <file>Src/qml/commonUI/MusicPlayRadioButton.qml</file>
         <file>Src/qml/commonUI/MusicPlaySlider.qml</file>
         <file>Src/shader/text_mask.frag</file>
+        <file>Src/shader/text_mask.frag.qsb</file>
+        <file>Src/js/MainEvents.js</file>
+        <file>Src/js/SingListSquareEvents.js</file>
     </qresource>
 </RCC>

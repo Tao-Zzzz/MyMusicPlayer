@@ -1,7 +1,7 @@
-#include <QGuiApplication>
+#include <QApplication>
 #include <QQmlApplicationEngine>
 
-
+#include <QQuickStyle>
 
 /**
  * @brief singletonRegist qml文件全局单例注册
@@ -21,6 +21,7 @@ void globalRegist(){
  * @brief init 初始化相关操作
  */
 void init(){
+
     singletonRegist();
     globalRegist();
     //在QWL当中使用FileDialog如果不加这行会报错
@@ -33,10 +34,12 @@ void init(){
 
 int main(int argc, char *argv[])
 {
+
+    QQuickStyle::setStyle("Basic");
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 #endif
-    QGuiApplication app(argc, argv);
+    QApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
     const QUrl url(QStringLiteral("qrc:/main.qml"));

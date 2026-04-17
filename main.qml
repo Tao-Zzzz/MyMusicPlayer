@@ -63,6 +63,27 @@ MusicPlayWindow {
         anchors.centerIn: parent
     }
 
+    MusicPlayColorAdjustWindow{
+        id: colorAdjustWindow
+        MouseArea {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 50 * BasicConfig.hScale
+            anchors.rightMargin: 100 * BasicConfig.wScale
+            property point clickedPos: "0,0"
+            onPressed: clickedPos = Qt.point(mouse.x, mouse.y)
+            onPositionChanged: {
+                // MainEvents.colorAdjustMoveEvent(mouseX,mouseY)
+                var delta = Qt.point(mouse.x - clickedPos.x,
+                                     mouse.y - clickedPos.y)
+                colorAdjustWindow.x += delta.x
+                colorAdjustWindow.y += delta.y
+                // window.positionChanged(mouseX,mouseY)
+            }
+        }
+    }
+
 
     //左边页面
     LeftPage {

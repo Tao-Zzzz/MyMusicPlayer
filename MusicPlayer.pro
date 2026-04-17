@@ -1,8 +1,11 @@
-QT += quick qml widgets quickcontrols2 multimedia  core5compat
+QT += quick qml widgets quickcontrols2 multimedia  core5compat shadertools
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
+
+QSB_FILES += \
+    Src/shader/text_mask.frag
 
 SOURCES += \
         main.cpp

@@ -1,150 +1,159 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
-import Qt5Compat.GraphicalEffects
+import QtQuick
+import QtQuick.Controls
 import "./../basic"
 
 Rectangle {
-    color: "transparent"
+    Rectangle {
+        id: gradientFinishedContentRect
+        width: 10
+        height: 10
+        gradient: Gradient {
+            orientation: Gradient.Vertical
+            GradientStop { position: 0; color: BasicConfig.finishedLyricsUpColor }
+            GradientStop { position: 1; color: BasicConfig.finishedLyricsDownColor }
+        }
+        visible: false // should not be visible on screen.
+        layer.enabled: true
+        layer.smooth: true
+    }
 
-    readonly property string titleText: "周易云音乐"
-    readonly property int titleSize: 64
-    readonly property string titleFamily: "幼圆"
+    Rectangle {
+        id: gradientFinishedBorderRect
+        width: 10
+        height: 10
+        gradient: Gradient {
+            orientation: Gradient.Vertical
+            GradientStop { position: 0; color: BasicConfig.finishedLyricsBorderColor }
+            GradientStop { position: 1; color: BasicConfig.finishedLyricsBorderColor }
+        }
+        visible: false // should not be visible on screen.
+        layer.enabled: true
+        layer.smooth: true
+    }
+
+    Rectangle {
+        id: gradientUnfinishedContentRect
+        width: 10
+        height: 10
+        gradient: Gradient {
+            orientation: Gradient.Vertical
+            GradientStop { position: 0; color: BasicConfig.unFinishedLyricsUpColor }
+            GradientStop { position: 1; color: BasicConfig.unFinishedLyricsDownColor }
+        }
+        visible: false // should not be visible on screen.
+        layer.enabled: true
+        layer.smooth: true
+    }
+
+    Rectangle {
+        id: gradientUnfinishedBorderRect
+        width: 10
+        height: 10
+        gradient: Gradient {
+            orientation: Gradient.Vertical
+            GradientStop { position: 0; color: BasicConfig.unFinishedLyricsBorderColor }
+            GradientStop { position: 1; color: BasicConfig.unFinishedLyricsBorderColor }
+        }
+        visible: false // should not be visible on screen.
+        layer.enabled: true
+        layer.smooth: true
+    }
 
     Item {
-        id: titleRoot
+        id: name
+        width: borderLabel.implicitWidth
+        height: borderLabel.font.pixelSize + 1
         anchors.centerIn: parent
-        width: titleMeasure.implicitWidth
-        height: titleMeasure.implicitHeight + 2
 
-        Text {
-            id: titleMeasure
-            visible: false
-            text: titleText
-            font.bold: true
-            font.family: titleFamily
-            font.pixelSize: titleSize
-        }
-
-        // 左半边：已完成
+        // 左边
         Item {
-            id: leftHalf
+            id: leftItem
+            clip: true
+            width: parent.width / 2
+            anchors.top: parent.top
             anchors.left: parent.left
-            anchors.top: parent.top
             anchors.bottom: parent.bottom
-            width: parent.width / 2
-            clip: true
 
-            // 边框
-            OpacityMask {
-                anchors.fill: parent
+            // 模拟文字边框
+            Label {
+                id: borderLabel
+                text: "周易云音乐"
+                color: "white"
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                font.bold: true
+                font.family: "幼圆"
+                font.pixelSize: titleLabel.font.pixelSize + 1
 
-                source: Rectangle {
-                    width: leftHalf.width
-                    height: leftHalf.height
-                    gradient: Gradient {
-                        orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: BasicConfig.finishedLyricsBorderColor }
-                        GradientStop { position: 1; color: BasicConfig.finishedLyricsBorderColor }
-                    }
-                }
-
-                maskSource: Text {
-                    x: 0
-                    y: (leftHalf.height - height) / 2
-                    text: titleText
-                    font.bold: true
-                    font.family: titleFamily
-                    font.pixelSize: titleSize + 1
-                    style: Text.Outline
-                    styleColor: "white"
-                    color: "white"
+                layer.enabled: true
+                layer.samplerName: "maskSource"
+                layer.effect: ShaderEffect {
+                    property var colorSource: gradientFinishedBorderRect
+                    fragmentShader: "qrc:/Src/shader/text_mask.frag.qsb"
                 }
             }
 
-            // 主体
-            OpacityMask {
-                anchors.fill: parent
+            // 模拟文字主体
+            Label {
+                id: titleLabel
+                text: "周易云音乐"
+                color: "white"
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                font.bold: true
+                font.family: "幼圆"
+                font.pixelSize: 64
 
-                source: Rectangle {
-                    width: leftHalf.width
-                    height: leftHalf.height
-                    gradient: Gradient {
-                        orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: BasicConfig.finishedLyricsUpColor }
-                        GradientStop { position: 1; color: BasicConfig.finishedLyricsDownColor }
-                    }
-                }
-
-                maskSource: Text {
-                    x: 0
-                    y: (leftHalf.height - height) / 2
-                    text: titleText
-                    font.bold: true
-                    font.family: titleFamily
-                    font.pixelSize: titleSize
-                    color: "white"
+                layer.enabled: true
+                layer.samplerName: "maskSource"
+                layer.effect: ShaderEffect {
+                    property var colorSource: gradientFinishedContentRect
+                    fragmentShader: "qrc:/Src/shader/text_mask.frag.qsb"
                 }
             }
         }
 
-        // 右半边：未完成
+        // 右边
         Item {
-            id: rightHalf
-            anchors.right: parent.right
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            width: parent.width / 2
             clip: true
+            width: parent.width / 2
+            anchors.top: parent.top
+            anchors.left: leftItem.right
+            anchors.bottom: parent.bottom
 
-            // 边框
-            OpacityMask {
-                anchors.fill: parent
+            // 模拟文字边框
+            Label {
+                text: "周易云音乐"
+                color: "white"
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                font.bold: true
+                font.family: "幼圆"
+                font.pixelSize: titleLabel.font.pixelSize + 1
 
-                source: Rectangle {
-                    width: rightHalf.width
-                    height: rightHalf.height
-                    gradient: Gradient {
-                        orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: BasicConfig.unFinishedLyricsBorderColor }
-                        GradientStop { position: 1; color: BasicConfig.unFinishedLyricsBorderColor }
-                    }
-                }
-
-                maskSource: Text {
-                    x: -rightHalf.x
-                    y: (rightHalf.height - height) / 2
-                    text: titleText
-                    font.bold: true
-                    font.family: titleFamily
-                    font.pixelSize: titleSize + 1
-                    style: Text.Outline
-                    styleColor: "white"
-                    color: "white"
+                layer.enabled: true
+                layer.samplerName: "maskSource"
+                layer.effect: ShaderEffect {
+                    property var colorSource: gradientUnfinishedBorderRect
+                    fragmentShader: "qrc:/Src/shader/text_mask.frag.qsb"
                 }
             }
 
-            // 主体
-            OpacityMask {
-                anchors.fill: parent
+            // 模拟文字主体
+            Label {
+                text: "周易云音乐"
+                color: "white"
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                font.bold: true
+                font.family: "幼圆"
+                font.pixelSize: 64
 
-                source: Rectangle {
-                    width: rightHalf.width
-                    height: rightHalf.height
-                    gradient: Gradient {
-                        orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: BasicConfig.unFinishedLyricsUpColor }
-                        GradientStop { position: 1; color: BasicConfig.unFinishedLyricsDownColor }
-                    }
-                }
-
-                maskSource: Text {
-                    x: -rightHalf.x
-                    y: (rightHalf.height - height) / 2
-                    text: titleText
-                    font.bold: true
-                    font.family: titleFamily
-                    font.pixelSize: titleSize
-                    color: "white"
+                layer.enabled: true
+                layer.samplerName: "maskSource"
+                layer.effect: ShaderEffect {
+                    property var colorSource: gradientUnfinishedContentRect
+                    fragmentShader: "qrc:/Src/shader/text_mask.frag.qsb"
                 }
             }
         }
