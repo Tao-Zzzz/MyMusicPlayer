@@ -47,5 +47,9 @@
         <file>Src/js/SingListSquareEvents.js</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/CarouselImage.qml</file>
         <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/OfficalSings.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/RecentMusic.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/CherryPickAudioBook.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/HotPodcast.qml</file>
+        <file>Src/qml/rightPage/stackPages/cloudMusicCherryPick/cherryPick/Template.qml</file>
     </qresource>
 </RCC>

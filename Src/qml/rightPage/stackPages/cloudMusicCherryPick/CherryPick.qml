@@ -40,13 +40,13 @@ Flickable {
         //官方歌单
         OfficalSings {}
 
-        // //最新音乐
-        // RecentMusic {}
+        //最新音乐
+        RecentMusic {}
 
-        // //精选有声书
-        // CherryPickAudioBook {}
+        //精选有声书
+        CherryPickAudioBook {}
 
-        // //热门播客
-        // HotPodcast {}
+        //热门播客
+        HotPodcast {}
     }
 }
