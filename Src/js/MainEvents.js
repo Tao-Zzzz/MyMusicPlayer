@@ -8,12 +8,12 @@ import "./Src/qml/playMusic"
 import "./Src/qml/mianPopups"
 import "./Src/js/MainEvents.js" as MainEvents
 
-ZYYWindow {
+MusicPlayWindow {
     id: window
     width: 1317
     height: 933
     visible: true
-    title: "ZYYCloudMusic"
+    title: "MusicPlay"
     bgColor: BasicConfig.mainBgColor
     //处理全局信号事件
     Connections {
@@ -64,7 +64,7 @@ ZYYWindow {
     }
 
     //可拖动颜色选择弹窗
-    ZYYColorAdjustWindow {
+    MusicPlayColorAdjustWindow {
         id: colorAdjustWindow
         MouseArea {
             anchors.top: parent.top
